@@ -46,7 +46,7 @@ from transformers import SeamlessM4TFeatureExtractor, Wav2Vec2BertModel
 
 
 def build_semantic_model(path_="./models/tts/maskgct/ckpt/wav2vec2bert_stats.pt"):
-    stat_mean_var = torch.load(path_)
+    stat_mean_var = torch.load(path_, weights_only=True)
     semantic_mean = stat_mean_var["mean"]
     semantic_std = torch.sqrt(stat_mean_var["var"])
     return semantic_mean, semantic_std
@@ -209,7 +209,7 @@ class IndexTTS2:
         # )
         campplus_model = CAMPPlus(feat_dim=80, embedding_size=192)
         campplus_model.load_state_dict(
-            torch.load(campplus_ckpt_path, map_location="cpu")
+            torch.load(campplus_ckpt_path, map_location="cpu", weights_only=True)
         )
         self.campplus_model = campplus_model.to(self.device)
         self.campplus_model.eval()
@@ -232,11 +232,11 @@ class IndexTTS2:
         self.tokenizer = TextTokenizer(self.bpe_path, self.normalizer)
         print(">> bpe model loaded from:", self.bpe_path)
 
-        emo_matrix = torch.load(os.path.join(self.model_dir, self.cfg.emo_matrix))
+        emo_matrix = torch.load(os.path.join(self.model_dir, self.cfg.emo_matrix), weights_only=True)
         self.emo_matrix = emo_matrix.to(self.device)
         self.emo_num = list(self.cfg.emo_num)
 
-        spk_matrix = torch.load(os.path.join(self.model_dir, self.cfg.spk_matrix))
+        spk_matrix = torch.load(os.path.join(self.model_dir, self.cfg.spk_matrix), weights_only=True)
         self.spk_matrix = spk_matrix.to(self.device)
 
         self.emo_matrix = torch.split(self.emo_matrix, self.emo_num)

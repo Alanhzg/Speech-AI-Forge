@@ -100,6 +100,12 @@ def process_api_args(args: argparse.Namespace, app: FastAPI):
     config.api = api
 
     if cors_origin:
+        if cors_origin == "*":
+            logger.warning(
+                "CORS origin is set to '*' (allow all). "
+                "This is insecure for production deployments. "
+                "Set CORS_ORIGIN to specific origins in .env.api."
+            )
         configure_cors_middleware(app, allow_origins=[cors_origin])
         logger.info(f"allow CORS origin: {cors_origin}")
 

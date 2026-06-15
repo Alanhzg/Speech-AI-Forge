@@ -34,6 +34,7 @@ class ResembleEnhance:
         state_dict = torch.load(
             Path(MODELS_DIR) / "resemble-enhance" / "mp_rank_00_model_states.pt",
             map_location="cpu",
+            weights_only=True,
         )["module"]
         enhancer.load_state_dict(state_dict)
         enhancer.to(device=self.device, dtype=self.dtype).eval()

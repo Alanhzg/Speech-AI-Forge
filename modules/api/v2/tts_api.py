@@ -115,7 +115,7 @@ async def forge_text_synthesize(params: V2TtsParams, request: Request):
         if isinstance(e, HTTPException):
             raise e
         else:
-            raise HTTPException(status_code=500, detail=str(e))
+            raise HTTPException(status_code=500, detail="Internal server error")
 
 
 def setup(api_manager: APIManager):

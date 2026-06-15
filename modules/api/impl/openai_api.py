@@ -149,7 +149,7 @@ async def openai_speech_api(
         if isinstance(e, HTTPException):
             raise e
         else:
-            raise HTTPException(status_code=500, detail=str(e))
+            raise HTTPException(status_code=500, detail="Internal server error")
 
 
 class TranscribeSegment(BaseModel):
@@ -258,4 +258,4 @@ openai api document:
             if isinstance(e, HTTPException):
                 raise e
             else:
-                raise HTTPException(status_code=500, detail=str(e))
+                raise HTTPException(status_code=500, detail="Internal server error")

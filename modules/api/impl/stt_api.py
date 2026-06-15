@@ -163,7 +163,7 @@ Transcribes audio into the input language.
             if isinstance(e, HTTPException):
                 raise e
             else:
-                raise HTTPException(status_code=500, detail=str(e))
+                raise HTTPException(status_code=500, detail="Internal server error")
 
     @app.post(
         "/v1/stt/stream",

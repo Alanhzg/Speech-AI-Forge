@@ -131,13 +131,13 @@ def render_speakers_html(files: list[dict]):
         html_content += f"<th>{header}</th>"
 
     for file in files:
-        id = file.get("id", "")
-        name = file.get("name", "")
-        desc = file.get("desc", "")
-        gender = file.get("gender", "")
-        author = file.get("author", "")
-        version = file.get("version", "")
-        filename = file.get("filename", "")
+        id = html.escape(str(file.get("id", "")))
+        name = html.escape(str(file.get("name", "")))
+        desc = html.escape(str(file.get("desc", "")))
+        gender = html.escape(str(file.get("gender", "")))
+        author = html.escape(str(file.get("author", "")))
+        version = html.escape(str(file.get("version", "")))
+        filename = html.escape(str(file.get("filename", "")))
         tags = file.get("tags", [])
         # 时间是毫秒
         created_date = file.get("created_date", 0)
@@ -152,13 +152,14 @@ def render_speakers_html(files: list[dict]):
             gender,
             author,
             version,
-            ",".join([f"#{tag}" for tag in tags]),
+            ",".join([f"#{html.escape(str(tag))}" for tag in tags]),
             datetime.fromtimestamp(created_date / 1000).strftime("%Y-%m-%d %H:%M:%S"),
         ]
         for data in datas:
             html_content += f"<td>{data}</td>"
 
-        html_content += f'<td><a href="{url}" target="_blank">{filename}</a></td>'
+        escaped_url = html.escape(str(url))
+        html_content += f'<td><a href="{escaped_url}" target="_blank">{filename}</a></td>'
         def dl_btn_html(label: str):
             return f"<td><button onclick='download_speaker(this, \"{html.escape(url)}\")'>{label}</button></td>"
 
@@ -222,13 +223,48 @@ def refresh_speakers(
 
     return html_content, data, gr.CheckboxGroup(choices=["female", "male", *all_tags])
 
+ALLOWED_SPK_DOWNLOAD_DOMAINS = [
+    "github.com",
+    "githubusercontent.com",
+    "raw.githubusercontent.com",
+    "ghfast.top",
+    "ghp.ci",
+]
+
+
+def _is_allowed_spk_url(url: str) -> bool:
+    """Validate that the speaker download URL points to an allowed domain."""
+    from urllib.parse import urlparse
+
+    try:
+        parsed = urlparse(url)
+        if parsed.scheme not in ("http", "https"):
+            return False
+        hostname = parsed.hostname or ""
+        return any(
+            hostname == domain or hostname.endswith(f".{domain}")
+            for domain in ALLOWED_SPK_DOWNLOAD_DOMAINS
+        )
+    except Exception:
+        return False
+
+
 def install_speaker(spk_url, hide_tags, sort_option, search_query, cached_data):
     """
     下载 speaker 文件到 ./data/speakers 目录下面
     """
+    if not _is_allowed_spk_url(spk_url):
+        raise gr.Error(
+            "Invalid speaker URL: only GitHub-hosted speaker files are allowed."
+        )
+
     spk_bytes = github_fallback_download(spk_url).content
 
     filename = os.path.basename(spk_url)
+    # Sanitize filename to prevent path traversal
+    filename = os.path.basename(filename)
+    if not filename or filename.startswith("."):
+        raise gr.Error("Invalid speaker filename.")
     with open(f"./data/speakers/{filename}", "wb") as f:
         f.write(spk_bytes)
     spk_mgr.refresh()

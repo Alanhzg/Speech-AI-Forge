@@ -165,7 +165,7 @@ async def google_text_synthesize(params: GoogleTextSynthesizeParams, request: Re
         if isinstance(e, HTTPException):
             raise e
         else:
-            raise HTTPException(status_code=500, detail=str(e))
+            raise HTTPException(status_code=500, detail="Internal server error")
 
 
 def setup(app: APIManager):
