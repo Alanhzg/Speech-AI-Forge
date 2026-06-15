@@ -18,8 +18,8 @@ try:
         level=os.getenv("LOG_LEVEL", "INFO"),
         format="%(asctime)s - %(name)s - %(levelname)s - %(message)s",
     )
-except BaseException:
-    pass
+except Exception:
+    logging.warning("Failed to initialize paths or ffmpeg", exc_info=True)
 
 import argparse
 

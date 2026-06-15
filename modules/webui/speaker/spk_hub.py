@@ -44,9 +44,12 @@ def fetch_speakers_data(url: str):
     """
     try:
         response = github_fallback_download(url)
+        if response is None:
+            logger.error(f"Failed to fetch speakers data from {url}")
+            return None
         data = response.json()
         return data
-    except requests.exceptions.RequestException as e:
+    except (requests.exceptions.RequestException, ValueError) as e:
         logger.error(f"Error fetching data: {e}")
         return None
 

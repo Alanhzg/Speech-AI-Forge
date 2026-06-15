@@ -87,7 +87,7 @@ async def openai_speech_api(
     try:
         if style:
             styles_mgr.find_item_by_name(style)
-    except:
+    except Exception:
         raise HTTPException(status_code=400, detail="Invalid style.")
 
     if audio_bitrate not in support_bitrates:
@@ -125,6 +125,7 @@ async def openai_speech_api(
         format=response_format,
         bitrate=audio_bitrate,
     )
+    handler = None
     try:
         handler = TTSHandler(
             text_content=input_text,
@@ -144,12 +145,12 @@ async def openai_speech_api(
         import logging
 
         logging.exception(e)
-        handler.interrupt()
+        if handler is not None:
+            handler.interrupt()
 
         if isinstance(e, HTTPException):
             raise e
-        else:
-            raise HTTPException(status_code=500, detail=str(e))
+        raise HTTPException(status_code=500, detail=str(e))
 
 
 class TranscribeSegment(BaseModel):
@@ -224,7 +225,7 @@ openai api document:
     ):
         try:
             response_format = STTOutputFormat(response_format)
-        except Exception:
+        except ValueError:
             raise HTTPException(status_code=400, detail="Invalid response format.")
 
         audio_bytes = await file.read()

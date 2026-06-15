@@ -73,11 +73,8 @@ class SeedContext:
         try:
             deterministic(self.seed, cudnn_deterministic=self.cudnn_deterministic)
         except Exception as e:
-            # raise ValueError(
-            #     f"Seed must be an integer, but: <{type(self.seed)}> {self.seed}"
-            # )
             logger.warning(
-                f"Deterministic field, with: <{type(self.seed)}> {self.seed}"
+                f"Failed to set deterministic seed <{type(self.seed)}> {self.seed}: {e}"
             )
 
     def __exit__(self, exc_type, exc_value, traceback):

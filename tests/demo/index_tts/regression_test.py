@@ -2,7 +2,7 @@ try:
     from modules.repos_static.sys_paths import setup_repos_paths
 
     setup_repos_paths()
-except:
+except ImportError:
     pass
 
 from modules.repos_static.index_tts.indextts.infer import IndexTTS

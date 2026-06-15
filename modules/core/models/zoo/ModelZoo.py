@@ -2,7 +2,7 @@ try:
     from modules.repos_static.sys_paths import setup_repos_paths
 
     setup_repos_paths()
-except:
+except ImportError:
     pass
 
 import logging
@@ -96,7 +96,7 @@ class ModelZoo:
         pass
 
     def get_model(self, model_id: str) -> Union[BaseZooModel, None]:
-        return self.models[model_id]
+        return self.models.get(model_id)
 
     def get_tts_model_ids(self) -> list[str]:
         ids = []

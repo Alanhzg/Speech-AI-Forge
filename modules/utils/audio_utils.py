@@ -37,7 +37,8 @@ def bytes_to_librosa_array(audio_bytes: bytes, sample_rate: int) -> npt.NDArray:
         if read_sr != sample_rate:
             raise ValueError(f"Sample rate mismatch: {read_sr} != {sample_rate}")
         return audio_data
-    except:
+    except Exception:
+        byte_io.seek(0)
         _, audio_data = wavfile.read(byte_io)
         audio_float = audio_data.astype(np.float32) / np.iinfo(np.int16).max
         return audio_float

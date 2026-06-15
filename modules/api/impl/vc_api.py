@@ -137,6 +137,7 @@ Please use the `TTS API` instead.
                 status_code=422, detail="Either ref_audio or ref_spk should be provided"
             )
 
+        handler = None
         try:
             handler = VCHandler(
                 ref_spk=ref_spk,
@@ -151,9 +152,9 @@ Please use the `TTS API` instead.
             import logging
 
             logging.exception(e)
-            handler.interrupt()
+            if handler is not None:
+                handler.interrupt()
 
             if isinstance(e, HTTPException):
                 raise e
-            else:
-                raise HTTPException(status_code=500, detail=str(e))
+            raise HTTPException(status_code=500, detail=str(e))

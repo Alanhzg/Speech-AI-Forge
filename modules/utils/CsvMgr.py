@@ -92,14 +92,14 @@ class BaseManager:
     def find_params_by_name(self, name):
         try:
             return self.find_item_by_name(name)["params"]
-        except Exception as e:
+        except (DataNotFoundError, KeyError, json.JSONDecodeError) as e:
             logger.error(e)
             return {}
 
     def find_params_by_id(self, id):
         try:
             return self.get_item(id)["params"]
-        except Exception as e:
+        except (DataNotFoundError, KeyError, json.JSONDecodeError) as e:
             logger.error(e)
             return {}
 

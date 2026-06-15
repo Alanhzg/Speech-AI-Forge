@@ -43,8 +43,8 @@ class ProcessMonitor:
                 if output:
                     with self.lock:
                         self.stdout += output
-            except:
-                pass
+            except (IOError, OSError, ValueError):
+                break
 
     def _read_stderr(self):
         while self.process is not None and self.process.poll() is None:
@@ -53,8 +53,8 @@ class ProcessMonitor:
                 if error:
                     with self.lock:
                         self.stderr += error
-            except:
-                pass
+            except (IOError, OSError, ValueError):
+                break
 
     def get_output(self):
         with self.lock:

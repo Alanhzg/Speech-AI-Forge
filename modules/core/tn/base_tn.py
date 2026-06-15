@@ -1,4 +1,5 @@
 import html
+import logging
 import os
 import re
 
@@ -10,6 +11,8 @@ from modules.repos_static.zh_normalization.text_normlization import TextNormaliz
 from modules.utils.HomophonesReplacer import HomophonesReplacer
 from modules.utils.html import remove_html_tags as _remove_html_tags
 from modules.utils.markdown import markdown_to_text
+
+logger = logging.getLogger(__name__)
 
 BaseTN = TNPipeline()
 
@@ -149,8 +152,7 @@ def wetext_normalize(text: str, guss_lang: GuessLang):
         try:
             return en_tn_model.normalize(text)
         except FstOpError:
-            # NOTE: 不太理解为什么 tn 都能出错...
-            pass
+            logger.warning("English text normalization failed for input", exc_info=True)
     return text
 
 

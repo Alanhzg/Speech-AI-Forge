@@ -1,4 +1,5 @@
 import argparse
+import logging
 import os
 
 import fastapi
@@ -11,7 +12,7 @@ try:
     # NOTE: 需要在 api_setup 之前调用
     setup_repos_paths()
 except Exception:
-    pass
+    logging.warning("Failed to setup repos paths", exc_info=True)
 
 from modules import config
 from modules.api.api_setup import create_api
@@ -47,7 +48,7 @@ def after_each_test():
     try:
         model_zoo.unload_all_models()
     except Exception as e:
-        pass
+        logging.warning("Failed to unload models during cleanup: %s", e)
 
 
 test_inputs_dir = os.path.dirname(__file__) + "/test_inputs"

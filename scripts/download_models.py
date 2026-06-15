@@ -7,7 +7,7 @@ from modules.downloader.net import can_net_access
 
 try:
     logging.basicConfig(level=logging.INFO)
-except:
+except Exception:
     pass
 
 

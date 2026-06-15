@@ -139,7 +139,7 @@ async def synthesize_ssml(
 ):
     try:
         batch_size = int(batch_size)
-    except Exception:
+    except (TypeError, ValueError):
         batch_size = 8
 
     ssml = ssml.strip()
@@ -275,7 +275,7 @@ async def tts_generate(
 ):
     try:
         batch_size = int(batch_size)
-    except Exception:
+    except (TypeError, ValueError):
         batch_size = 4
 
     spk_emotion = spk_emotion1
