@@ -184,4 +184,4 @@ def setup(app: APIManager):
             logging.exception(e)
             if isinstance(e, HTTPException):
                 raise e
-            raise HTTPException(status_code=500, detail=str(e))
+            raise HTTPException(status_code=500, detail="Internal server error")

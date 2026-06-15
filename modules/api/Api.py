@@ -1,5 +1,6 @@
 import fnmatch
 import logging
+import re
 
 from fastapi import FastAPI, Request, Response
 from fastapi.staticfiles import StaticFiles
@@ -51,7 +52,11 @@ class CustomStaticFiles(StaticFiles):
             response = self.replace_cdn_host(response, cdn_host)
         return response
 
+    _CDN_HOST_PATTERN = re.compile(r"^[a-zA-Z0-9]([a-zA-Z0-9\-]*[a-zA-Z0-9])?(\.[a-zA-Z0-9]([a-zA-Z0-9\-]*[a-zA-Z0-9])?)*$")
+
     def replace_cdn_host(self, response: FileResponse, cdn_host: str):
+        if not self._CDN_HOST_PATTERN.match(cdn_host) or len(cdn_host) > 253:
+            return response
         content_path = response.path
         with open(content_path, "rb") as f:
             content_bytes = f.read()

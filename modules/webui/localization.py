@@ -21,6 +21,10 @@ def localization_js(filename):
             full_name = os.path.abspath(os.path.join(localization_root, filename[0] + ".json"))
         else:
             full_name = os.path.abspath(os.path.join(localization_root, filename + ".json"))
+        # Prevent path traversal outside the localization directory
+        if not full_name.startswith(os.path.abspath(localization_root) + os.sep):
+            logger.warning(f"Blocked path traversal attempt: {full_name}")
+            return f"window.localization = {json.dumps({})}"
         if os.path.exists(full_name):
             try:
                 with open(full_name, encoding="utf-8") as f:

@@ -60,7 +60,7 @@ async def refiner_prompt_post(request: RefineTextRequest):
         if isinstance(e, HTTPException):
             raise e
         else:
-            raise HTTPException(status_code=500, detail=str(e))
+            raise HTTPException(status_code=500, detail="Internal server error")
 
 
 pipelines = {
@@ -117,7 +117,7 @@ async def text_normalize_post(request: TextNormalizeRequest):
         if isinstance(e, HTTPException):
             raise e
         else:
-            raise HTTPException(status_code=500, detail=str(e))
+            raise HTTPException(status_code=500, detail="Internal server error")
 
 
 def setup(app: APIManager):

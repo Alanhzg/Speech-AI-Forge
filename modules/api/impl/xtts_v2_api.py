@@ -324,4 +324,4 @@ def setup(app: APIManager):
             if isinstance(e, HTTPException):
                 raise e
             logger.error(e)
-            raise HTTPException(status_code=500, detail=str(e))
+            raise HTTPException(status_code=500, detail="Internal server error")

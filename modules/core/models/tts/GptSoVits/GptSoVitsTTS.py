@@ -59,6 +59,7 @@ class GptSoVitsTTS(TTS):
             state_dict_g = torch.load(
                 "models/gpt_sovits_v4/gsv-v4-pretrained/vocoder.pth",
                 map_location="cpu",
+                weights_only=True,
             )
             print("loading vocoder", self.vocoder.load_state_dict(state_dict_g))
 

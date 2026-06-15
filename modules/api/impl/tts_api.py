@@ -216,7 +216,7 @@ async def synthesize_tts(request: Request, params: TTSParams = Depends()):
         if isinstance(e, HTTPException):
             raise e
         else:
-            raise HTTPException(status_code=500, detail=str(e))
+            raise HTTPException(status_code=500, detail="Internal server error")
 
 
 def setup(api_manager: APIManager):

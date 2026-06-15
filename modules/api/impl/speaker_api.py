@@ -134,7 +134,7 @@ Will overwrite corresponding fields and persist changes to disk.
             if isinstance(e, HTTPException):
                 raise e
             else:
-                raise HTTPException(status_code=500, detail=str(e))
+                raise HTTPException(status_code=500, detail="Internal server error")
 
     @app.post(
         "/v1/speaker/create",
@@ -175,7 +175,7 @@ Create a new speaker profile with optional reference audios.
             if isinstance(e, HTTPException):
                 raise e
             else:
-                raise HTTPException(status_code=500, detail=str(e))
+                raise HTTPException(status_code=500, detail="Internal server error")
 
     @app.post(
         "/v1/speaker/update",
@@ -206,7 +206,7 @@ Fields like name, gender, refs, etc., will be updated accordingly.
             if isinstance(e, HTTPException):
                 raise e
             else:
-                raise HTTPException(status_code=500, detail=str(e))
+                raise HTTPException(status_code=500, detail="Internal server error")
 
     @app.post(
         "/v1/speaker/detail",
